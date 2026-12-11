@@ -1,17 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
   return posts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: { post },
   }));
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 
 // Meta helpers
 const words = post.body ? post.body.split(/\s+/).filter(Boolean).length : 0;
@@ -39,9 +39,9 @@ const tags = post.data.tags || [];
         <p class="lede">{post.data.description}</p>
 
         <div class="meta">
-          {dateStr && <span class="meta-item">📅 {dateStr}</span>}
-          <span class="meta-item">🕓 {readMin} menit baca</span>
-          {post.data.author && <span class="meta-item">✍ {post.data.author}</span>}
+          {dateStr && <span class="meta-item">{dateStr}</span>}
+          <span class="meta-item">{readMin} menit baca</span>
+          {post.data.author && <span class="meta-item">Oleh {post.data.author}</span>}
         </div>
 
         <hr class="rule" />
