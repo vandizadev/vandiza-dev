@@ -1,62 +1,198 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site.ts';
-import { services } from '../data/services.ts';
 import Icon from '../components/Icon.astro';
+import { site, waLink } from '../data/site.ts';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+const waKonsultasi = waLink('Halo, saya mau konsultasi gratis dengan Vandiza Tech.');
 ---
 
-<Base title="Vandiza Tech, Managed Service & SaaS Provider" description={site.description}>
+<Base title="Vandiza Tech, Rumah Layanan IT untuk UMKM dan Operator Jaringan" description={site.description}>
   <section class="hero">
     <div class="container">
-      <span class="badge">Managed Service & SaaS Provider</span>
-      <h1>{site.tagline}</h1>
-      <p class="lead">{site.description}</p>
+      <span class="badge">Berbasis di Bekasi, melayani Jabodetabek dan remote seluruh Indonesia</span>
+      <h1>Rumah Layanan IT untuk UMKM dan Operator Jaringan</h1>
+      <p class="lead">
+        Vandiza Tech membantu bisnis Anda membangun website dan aplikasi, merapikan
+        infrastruktur dan jaringan, dan menjaga keamanan dasar sistemnya. Dipimpin
+        langsung oleh founder, jadi Anda tahu siapa yang bertanggung jawab.
+      </p>
       <div class="cta">
-        <a href="/kontak" class="btn-primary">Konsultasi Gratis</a>
-        <a href="/saas" class="btn-secondary">Lihat Produk →</a>
+        <a href={waKonsultasi} target="_blank" rel="noopener" class="btn btn-wa">Konsultasi Gratis</a>
+        <a href="/layanan" class="btn btn-secondary">Lihat Layanan</a>
+      </div>
+      <div class="proof-bar">
+        <span><Icon name="check" size={15} class="check" /> Konsultasi awal gratis</span>
+        <span><Icon name="check" size={15} class="check" /> Dipimpin langsung oleh founder</span>
+        <span><Icon name="check" size={15} class="check" /> Remote seluruh Indonesia</span>
       </div>
     </div>
   </section>
 
-  <section class="pillars">
+  <section class="section">
     <div class="container">
-      <h2 class="section-title">3 Pilar Layanan</h2>
-      <div class="grid">
-        {services.map((s) => (
-          <div class="card">
-            <div class="icon"><Icon name={s.icon} size={32} /></div>
-            <h3>{s.title}</h3>
-            <p>{s.desc}</p>
-            <ul>
-              {s.points.map((p) => (
-                <li><Icon name="check" size={16} class="check" /> {p}</li>
-              ))}
-            </ul>
-            <a href={`/${s.slug}`} class="link">Selengkapnya →</a>
-          </div>
+      <div class="section-head">
+        <span class="kicker">Tiga Pilar Vandiza</span>
+        <h2 class="section-title">Satu Partner, Tiga Keahlian Inti</h2>
+        <p class="section-lead">Sebagian besar kebutuhan IT usaha kecil dan operator jaringan jatuh di tiga area ini. Vandiza Tech menangani ketiganya, jadi Anda tidak perlu pindah pindah vendor.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card pillar">
+          <div class="icon"><Icon name="build" size={32} /></div>
+          <h3>Development</h3>
+          <p>Membangun sistem digital yang dipakai bisnis Anda setiap hari.</p>
+          <ul class="points">
+            <li><Icon name="check" size={15} class="check" /> Website dan toko online</li>
+            <li><Icon name="check" size={15} class="check" /> Aplikasi dan dashboard internal</li>
+            <li><Icon name="check" size={15} class="check" /> Bot WhatsApp dan automasi</li>
+            <li><Icon name="check" size={15} class="check" /> Integrasi pembayaran</li>
+          </ul>
+          <a href="/jasa-web" class="more">Lihat Jasa Web dan Aplikasi →</a>
+        </article>
+        <article class="card pillar">
+          <div class="icon"><Icon name="connect" size={32} /></div>
+          <h3>Infrastruktur dan Jaringan</h3>
+          <p>Menyiapkan dan merapikan fondasi jaringan supaya stabil dipakai.</p>
+          <ul class="points">
+            <li><Icon name="check" size={15} class="check" /> Setting MikroTik dan hotspot voucher</li>
+            <li><Icon name="check" size={15} class="check" /> Load balancing dan failover</li>
+            <li><Icon name="check" size={15} class="check" /> Server dan layanan cloud</li>
+            <li><Icon name="check" size={15} class="check" /> Monitoring jaringan dan perangkat</li>
+          </ul>
+          <a href="/layanan#jaringan" class="more">Lihat Jasa Setup Jaringan →</a>
+        </article>
+        <article class="card pillar">
+          <div class="icon"><Icon name="secure" size={32} /></div>
+          <h3>Keamanan Siber</h3>
+          <p>Memeriksa dan mengetatkan keamanan dasar sebelum jadi masalah.</p>
+          <ul class="points">
+            <li><Icon name="check" size={15} class="check" /> Audit keamanan dasar website dan server</li>
+            <li><Icon name="check" size={15} class="check" /> Hardening MikroTik dan server</li>
+            <li><Icon name="check" size={15} class="check" /> Pengetatan akses dan kata sandi</li>
+            <li><Icon name="check" size={15} class="check" /> Rekomendasi perbaikan tertulis</li>
+          </ul>
+          <a href="/keamanan" class="more">Lihat Keamanan Siber Dasar →</a>
+        </article>
+      </div>
+      <p class="products-strip">
+        Vandiza Tech juga membangun produk sendiri, yaitu
+        <a href="https://velonix.id" target="_blank" rel="noopener">Velonix</a> untuk billing RT/RW Net,
+        <a href="https://netsight.xyz" target="_blank" rel="noopener">Netsight</a> untuk monitoring jaringan, dan
+        <a href="https://gasjoki.vandiza.com" target="_blank" rel="noopener">Gasjoki</a>.
+        <a href="/produk" class="strip-more">Lihat semua produk →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Kenapa Vandiza</span>
+        <h2 class="section-title">Perusahaan Kecil yang Jelas Orangnya</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Dipimpin Langsung oleh Founder</h3>
+          <p>Yang Anda ajak bicara adalah orang yang mengerjakan. Tidak ada lempar tanggung jawab ke tim yang tidak Anda kenal.</p>
+        </div>
+        <div class="card">
+          <h3>Paham Lapangan, Bukan Cuma Teori</h3>
+          <p>Founder Vandiza juga menjalankan jaringan dan melayani pelanggan sendiri, jadi saran yang diberikan sudah teruji di lapangan.</p>
+        </div>
+        <div class="card">
+          <h3>Tiga Pilar dalam Satu Tangan</h3>
+          <p>Website, jaringan, dan keamanan saling berkaitan. Ditangani satu partner membuat keputusan teknisnya nyambung.</p>
+        </div>
+        <div class="card">
+          <h3>Jujur soal Kemampuan</h3>
+          <p>Kalau sesuatu belum bisa atau belum matang, disampaikan apa adanya. Konsultasi awal gratis, tanpa tekanan untuk lanjut.</p>
+        </div>
+      </div>
+      <p class="about-link">Kenalan lebih jauh di halaman <a href="/tentang">Tentang Vandiza Tech</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Cara Kerja</span>
+        <h2 class="section-title">Empat Langkah, Tanpa Ribet</h2>
+      </div>
+      <div class="grid grid-2 steps">
+        <div class="card"><span class="step">01</span><h3>Konsultasi dan Dengar Kebutuhan</h3><p>Ceritakan masalah Anda lewat WhatsApp. Kebutuhan Anda didengarkan dulu sebelum ada penawaran apa pun.</p></div>
+        <div class="card"><span class="step">02</span><h3>Analisa Kondisi Nyata</h3><p>Kondisi yang ada sekarang diperiksa, lalu disusun rekomendasi dan penawaran yang masuk akal.</p></div>
+        <div class="card"><span class="step">03</span><h3>Pengerjaan dengan Kabar Berkala</h3><p>Pekerjaan berjalan dengan update yang jelas, Anda tahu sudah sampai mana dan apa berikutnya.</p></div>
+        <div class="card"><span class="step">04</span><h3>Serah Terima dan Pendampingan</h3><p>Hasil diserahkan rapi, dijelaskan cara pakainya, dan Vandiza tetap bisa dihubungi setelahnya.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Artikel Pilihan</span>
+        <h2 class="section-title">Belajar Dulu, Beli Belakangan</h2>
+        <p class="section-lead">Panduan praktis dari lapangan. Silakan dibaca dan dipakai, tanpa harus jadi pelanggan.</p>
+      </div>
+      <div class="grid grid-3">
+        {posts.map((p) => (
+          <a href={`/blog/${p.id}`} class="card">
+            <p class="date">{fmtDate(p.data.date)}</p>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.description}</p>
+            <span class="more">Baca Artikel →</span>
+          </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="process">
+  <section class="section">
     <div class="container">
-      <h2 class="section-title">Cara Saya Bekerja</h2>
-      <div class="process-grid">
-        <div class="pcard">
-          <span class="step">01</span>
-          <h3>Konsultasi & Audit</h3>
-          <p>Saya dengarkan kebutuhan Anda, lalu audit infrastruktur dan sistem yang ada sekarang.</p>
-        </div>
-        <div class="pcard">
-          <span class="step">02</span>
-          <h3>Desain & Implementasi</h3>
-          <p>Rancang solusi dan kelola deployment, dari jaringan sampai aplikasi.</p>
-        </div>
-        <div class="pcard">
-          <span class="step">03</span>
-          <h3>Monitoring & Dukungan</h3>
-          <p>Sistem memantau jaringan terus menerus. Gangguan ditangani langsung dan performa terus dioptimalkan.</p>
+      <div class="section-head">
+        <span class="kicker">Sering Ditanyakan</span>
+        <h2 class="section-title">Sebelum Anda Menghubungi</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Apakah konsultasi benar gratis?</summary>
+          <p>Benar. Konsultasi awal lewat WhatsApp gratis dan tanpa kewajiban lanjut. Kebutuhan Anda didengarkan, lalu disampaikan rekomendasi dan perkiraan biayanya.</p>
+        </details>
+        <details>
+          <summary>Apakah bisa remote, atau harus onsite?</summary>
+          <p>Sebagian besar pekerjaan bisa remote, termasuk setting jaringan dan pembuatan website, untuk seluruh Indonesia. Onsite dilayani di Bekasi dan Jabodetabek.</p>
+        </details>
+        <details>
+          <summary>Berapa biaya jasanya?</summary>
+          <p>Tergantung kebutuhan dan kondisi nyata di lapangan. Setelah konsultasi dan analisa, Anda menerima penawaran yang jelas sebelum pekerjaan dimulai, jadi tidak ada biaya kejutan.</p>
+        </details>
+        <details>
+          <summary>Saya di luar Bekasi, apakah tetap dilayani?</summary>
+          <p>Tetap. Layanan remote menjangkau seluruh Indonesia. Yang onsite hanya untuk Bekasi dan Jabodetabek.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara mulainya?</summary>
+          <p>Chat WhatsApp dan ceritakan kebutuhan Anda. Pesan dibalas langsung oleh founder pada jam kerja, lalu disepakati langkah berikutnya.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ceritakan Kebutuhan Anda</h2>
+        <p>Website, jaringan, atau keamanan sistem. Konsultasi awal gratis, dibalas langsung oleh founder pada jam kerja.</p>
+        <a href={waKonsultasi} target="_blank" rel="noopener" class="btn btn-wa">Konsultasi Gratis lewat WhatsApp</a>
+        <div class="proof-bar" style="margin-top:1.4rem">
+          <span><Icon name="check" size={15} class="check" /> Berbasis di Bekasi</span>
+          <span><Icon name="check" size={15} class="check" /> Remote seluruh Indonesia</span>
+          <span><Icon name="check" size={15} class="check" /> Tanpa kewajiban lanjut</span>
         </div>
       </div>
     </div>
@@ -64,51 +200,20 @@ import Icon from '../components/Icon.astro';
 </Base>
 
 <style>
-  .hero {
-    background: radial-gradient(circle at 20% 20%, #13131c, #09090e 60%);
-    padding: 6rem 0 5rem;
-    text-align: center;
-  }
-  .badge {
-    display: inline-block;
-    background: rgba(5, 165, 186, 0.15);
-    color: var(--primary-light);
-    border: 1px solid rgba(5, 165, 186, 0.3);
-    padding: 0.4rem 1rem;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-  }
-  h1 { font-size: 2.8rem; line-height: 1.15; margin-bottom: 1.25rem; max-width: 800px; margin-inline: auto; }
-  .lead { color: var(--muted); font-size: 1.1rem; max-width: 680px; margin: 0 auto 2rem; }
-  .cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-  .btn-primary, .btn-secondary {
-    padding: 0.8rem 1.75rem; border-radius: 10px; text-decoration: none; font-weight: 700;
-  }
-  .btn-primary { background: var(--primary-light); color: #04121a; }
-  .btn-secondary { border: 1px solid rgba(255,255,255,0.2); color: var(--white); }
-  .pillars { padding: 5rem 0; }
-  .section-title { font-size: 2rem; text-align: center; margin-bottom: 2.5rem; }
-  .pillars .grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;
-  }
-  .card {
-    background: var(--ink2); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 1.75rem;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .card:hover { border-color: rgba(5,165,186,0.4); transform: translateY(-4px); }
-  .icon { font-size: 2.2rem; margin-bottom: 1rem; color: var(--primary-light); display: flex; align-items: center; }
-  .card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
-  .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
-  .card ul { list-style: none; margin-bottom: 1.25rem; }
-  .card ul li { display: flex; align-items: center; gap: 0.5rem; color: var(--white); font-size: 0.9rem; margin-bottom: 0.5rem; }
-  .card ul li :global(.check) { color: var(--primary-light); flex-shrink: 0; }
-  .link { color: var(--primary-light); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-  .process { padding: 5rem 0; }
-  .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
-  .pcard { background: var(--ink2); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 1.75rem; }
-  .step { font-size: 0.8rem; font-weight: 800; color: var(--primary-light); letter-spacing: 0.1em; border: 1px solid rgba(5,165,186,0.4); padding: 0.25rem 0.6rem; border-radius: 6px; display: inline-block; margin-bottom: 1rem; }
-  .pcard h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
-  .pcard p { color: var(--muted); font-size: 0.95rem; }
+  .hero{background:radial-gradient(circle at 18% 12%,#15202b,#09090e 62%);padding:6rem 0 5rem;text-align:center}
+  .hero h1{font-size:3rem;line-height:1.14;margin:1.4rem auto 1.3rem;max-width:880px}
+  .hero .lead{color:var(--muted);font-size:1.13rem;max-width:720px;margin:0 auto 2.2rem}
+  .hero .cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.6rem}
+  .pillar .points{margin:1.1rem 0 .4rem}
+  .pillar .points li{font-size:.95rem;color:var(--muted);margin-bottom:.55rem}
+  .pillar .more{text-decoration:none}
+  .products-strip{color:var(--muted);margin-top:2rem;font-size:.98rem}
+  .products-strip a{color:var(--white);font-weight:700;text-decoration:none}
+  .products-strip a:hover{color:var(--primary-light)}
+  .products-strip .strip-more{color:var(--primary-light)}
+  .about-link{color:var(--muted);margin-top:1.6rem}
+  .about-link a{color:var(--primary-light);font-weight:700}
+  .steps .step{display:inline-block;font-size:.8rem;font-weight:800;color:var(--primary-light);letter-spacing:.1em;border:1px solid rgba(5,165,186,.4);padding:.25rem .6rem;border-radius:6px;margin-bottom:1rem}
+  .date{color:var(--muted);font-size:.85rem;margin-bottom:.55rem}
+  @media(max-width:640px){.hero{padding:4rem 0 3.5rem}.hero h1{font-size:2.1rem}}
 </style>

@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, waLink } from '../data/site.ts';
+---
+
+<Base title="Tentang" description="Tentang Vandiza Tech dan Bagus, founder yang menangani langsung website, produk SaaS Velonix dan Netsight, dan jasa jaringan dari Bekasi untuk Jabodetabek dan remote seluruh Indonesia.">
+  <section class="page-head">
+    <div class="container">
+      <span class="kicker">Tentang Vandiza Tech</span>
+      <h1>Halo, Saya Bagus</h1>
+      <p class="lead">Founder Vandiza Tech. Saya menjalankan jaringan sendiri, membangun produk SaaS sendiri, dan membantu UMKM serta operator lain merapikan website, sistem, dan jaringannya.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem">
+    <div class="container narrow">
+      <h2 class="section-title">Kenapa Vandiza Ada</h2>
+      <p class="body">Banyak usaha kecil dan operator RT/RW Net sebenarnya tidak butuh vendor besar. Mereka butuh orang yang paham lapangan, bisa dihubungi langsung, dan bertanggung jawab sampai beres. Vandiza Tech saya bangun untuk itu.</p>
+      <p class="body">Karena saya juga operator, saya tahu rasanya ditagih pelanggan, jaringan bermasalah tengah malam, dan billing manual yang makan waktu. Dari situ lahir <a href="/produk">Velonix dan Netsight</a>, produk yang saya pakai dan rawat sendiri, bukan sekadar dijual lalu ditinggal.</p>
+
+      <h2 class="section-title" style="margin-top:3rem">Prinsip yang Saya Pegang</h2>
+      <ul class="points">
+        <li><Icon name="check" size={16} class="check" /> Jujur soal kemampuan. Kalau belum bisa atau belum matang, saya bilang apa adanya.</li>
+        <li><Icon name="check" size={16} class="check" /> Analisa kondisi nyata dulu, baru janji hasil dan harga.</li>
+        <li><Icon name="check" size={16} class="check" /> Harga produk terbuka, konsultasi awal gratis, tanpa tekanan untuk lanjut.</li>
+        <li><Icon name="check" size={16} class="check" /> Yang menangani adalah saya sendiri, jadi Anda tahu siapa yang bertanggung jawab.</li>
+      </ul>
+
+      <h2 class="section-title" style="margin-top:3rem">Area Layanan</h2>
+      <p class="body">{site.geo}. Pekerjaan remote mencakup setting jaringan, pembuatan website dan aplikasi, bot dan automasi, serta pendampingan produk SaaS.</p>
+
+      <div class="cta-box" style="margin-top:3rem">
+        <h2>Kenalan Dulu, Gratis</h2>
+        <p>Ceritakan kebutuhan Anda lewat WhatsApp. Saya balas langsung pada jam kerja.</p>
+        <a href={waLink('Halo, saya mau kenalan dan konsultasi dengan Vandiza Tech.')} target="_blank" rel="noopener" class="btn btn-wa">Chat WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow{max-width:820px}
+  .body{color:var(--muted);font-size:1.05rem;margin-bottom:1.1rem}
+  .body a{color:var(--primary-light);font-weight:700}
+</style>

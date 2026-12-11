@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { waLink } from '../data/site.ts';
+---
+
+<Base title="Produk" description="Produk Vandiza Tech: Velonix untuk billing RT/RW Net, Netsight untuk monitoring jaringan, dan Gasjoki untuk joki game dengan rekber aman.">
+  <section class="page-head">
+    <div class="container">
+      <span class="kicker">Produk Vandiza</span>
+      <h1>Dibangun oleh Operator, untuk Operator</h1>
+      <p class="lead">Produk ini lahir dari masalah lapangan yang saya hadapi sendiri sebagai operator jaringan, lalu dirawat terus sampai sekarang.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem">
+    <div class="container">
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="icon"><Icon name="satellite" size={32} /></div>
+          <h3>Velonix, Billing RT/RW Net Otomatis</h3>
+          <p>Untuk operator RT/RW Net dan ISP mikro yang capek menagih manual. Tagihan terbit sendiri, pembayaran masuk lewat QRIS dan transfer, pelanggan menunggak terisolir otomatis lewat MikroTik.</p>
+          <ul class="points" style="margin:1.2rem 0">
+            <li><Icon name="check" size={16} class="check" /> Billing dan manajemen pelanggan otomatis</li>
+            <li><Icon name="check" size={16} class="check" /> Trial gratis 7 hari, tanpa kartu kredit</li>
+            <li><Icon name="check" size={16} class="check" /> Dibantu migrasi data dan penyambungan MikroTik pertama</li>
+          </ul>
+          <p class="price">Rp100rb <small>per bulan</small></p>
+          <div class="card-cta">
+            <a href="https://velonix.id" target="_blank" rel="noopener" class="btn btn-primary">Coba Gratis 7 Hari</a>
+            <a href={waLink('Halo, saya mau tanya Velonix untuk jaringan saya.')} target="_blank" rel="noopener" class="btn btn-secondary">Tanya Dulu</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="icon"><Icon name="signal" size={32} /></div>
+          <h3>Netsight, Monitoring Jaringan dan ACS</h3>
+          <p>Untuk operator yang perangkatnya makin banyak. Pantau OLT, modem pelanggan, dan perangkat jaringan dari satu dashboard, dan kelola modem pelanggan dari jauh lewat ACS.</p>
+          <ul class="points" style="margin:1.2rem 0">
+            <li><Icon name="check" size={16} class="check" /> Monitoring OLT dan perangkat real time</li>
+            <li><Icon name="check" size={16} class="check" /> ACS untuk modem pelanggan</li>
+            <li><Icon name="check" size={16} class="check" /> Berhenti cek perangkat satu per satu</li>
+          </ul>
+          <p class="price">Konsultasi <small>untuk kebutuhan dan cara mulai</small></p>
+          <div class="card-cta">
+            <a href="https://netsight.xyz" target="_blank" rel="noopener" class="btn btn-primary">Lihat Netsight</a>
+            <a href={waLink('Halo, saya mau tanya Netsight untuk jaringan saya.')} target="_blank" rel="noopener" class="btn btn-secondary">Tanya Dulu</a>
+          </div>
+        </article>
+      </div>
+      <div class="card" style="margin-top:1.5rem">
+        <div class="icon"><Icon name="game" size={28} /></div>
+        <h3>Gasjoki, Joki Game dan Rekber Aman</h3>
+        <p>Marketplace joki game dengan sistem escrow dan rekber, supaya transaksi antara penjasa dan pembeli sama sama aman.</p>
+        <span class="more"><a href="https://gasjoki.vandiza.com" target="_blank" rel="noopener" style="color:var(--primary-light);font-weight:700;text-decoration:none">Kunjungi Gasjoki →</a></span>
+      </div>
+      <p class="note">Butuh bantuan memasang atau merapikan jaringan sekalian? Lihat <a href="/layanan#jaringan">Jasa Setup Jaringan</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .card-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.3rem}
+  .note{color:var(--muted);margin-top:1.8rem}
+  .note a{color:var(--primary-light);font-weight:700}
+</style>

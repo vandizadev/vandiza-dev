@@ -2,7 +2,7 @@ export interface Service {
   slug: string;
   title: string;
   desc: string;
-  icon: string; // emoji atau nama ikon
+  icon: 'connect' | 'build' | 'secure' | 'satellite' | 'signal' | 'game' | 'whatsapp' | 'mail' | 'check';
   points: string[];
 }
 

@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { waLink } from '../data/site.ts';
+---
+
+<Base title="Layanan" description="Layanan Vandiza Tech: jasa web dan aplikasi, jasa setup jaringan dan setting MikroTik, bot dan automasi, IT support, dan keamanan siber dasar. Berbasis di Bekasi, remote seluruh Indonesia.">
+  <section class="page-head">
+    <div class="container">
+      <span class="kicker">Layanan Jasa</span>
+      <h1>Dipimpin Langsung oleh Founder</h1>
+      <p class="lead">Semua layanan ini saya kerjakan sendiri. Onsite di Bekasi dan Jabodetabek, remote untuk seluruh Indonesia. Konsultasi awal gratis.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem">
+    <div class="container">
+      <div class="grid grid-2">
+        <article class="card" id="web">
+          <div class="icon"><Icon name="build" size={30} /></div>
+          <h3>Jasa Web dan Aplikasi</h3>
+          <p>Untuk UMKM dan bisnis jasa. Website perusahaan, toko online, sistem booking, dashboard internal, dan automasi yang terhubung ke pembayaran.</p>
+          <span class="more"><a href="/jasa-web" style="color:var(--primary-light);font-weight:700;text-decoration:none">Lihat Detail Jasa Web →</a></span>
+        </article>
+        <article class="card" id="jaringan">
+          <div class="icon"><Icon name="connect" size={30} /></div>
+          <h3>Jasa Setup Jaringan</h3>
+          <p>Untuk operator RT/RW Net, kantor, kafe, kos, dan sekolah. Setting MikroTik dari awal, hotspot dan voucher, load balancing dan failover, VPN antar lokasi, perapihan jaringan yang sudah jalan, dan audit konfigurasi.</p>
+          <p style="margin-top:.8rem">Saya analisa kondisi nyata dulu sebelum janji hasil, supaya penawaran dan pengerjaannya masuk akal.</p>
+          <span class="more"><a href={waLink('Halo, saya mau konsultasi setting jaringan.')} target="_blank" rel="noopener" style="color:var(--primary-light);font-weight:700;text-decoration:none">Ceritakan Kebutuhan Jaringan Anda →</a></span>
+        </article>
+        <article class="card" id="bot">
+          <div class="icon"><Icon name="signal" size={30} /></div>
+          <h3>Bot dan Automasi</h3>
+          <p>Untuk UMKM dan operator yang pekerjaan berulangnya masih manual. Bot WhatsApp, pengingat tagihan, balas chat yang berulang, dan rekap laporan otomatis.</p>
+          <span class="more"><a href={waLink('Halo, saya mau konsultasi bot dan automasi untuk bisnis saya.')} target="_blank" rel="noopener" style="color:var(--primary-light);font-weight:700;text-decoration:none">Konsultasi Bot dan Automasi →</a></span>
+        </article>
+        <article class="card" id="it-support">
+          <div class="icon"><Icon name="secure" size={30} /></div>
+          <h3>IT Support</h3>
+          <p>Untuk usaha kecil yang tidak punya staf IT sendiri. Perawatan perangkat dan jaringan kantor, bantuan email dan akun kerja, cadangan data, dan pendampingan saat ada gangguan.</p>
+          <span class="more"><a href={waLink('Halo, saya mau konsultasi IT support untuk usaha saya.')} target="_blank" rel="noopener" style="color:var(--primary-light);font-weight:700;text-decoration:none">Konsultasi IT Support →</a></span>
+        </article>
+        <article class="card" id="keamanan">
+          <div class="icon"><Icon name="secure" size={30} /></div>
+          <h3>Keamanan Siber Dasar</h3>
+          <p>Audit dasar website dan server, hardening MikroTik dan server, pengetatan akses dan kata sandi, serta rekomendasi perbaikan tertulis. Ditulis terang, ini keamanan dasar yang ditangani founder.</p>
+          <span class="more"><a href="/keamanan" style="color:var(--primary-light);font-weight:700;text-decoration:none">Lihat Detail Keamanan →</a></span>
+        </article>
+        <article class="card">
+          <div class="icon"><Icon name="satellite" size={30} /></div>
+          <h3>Belum Yakin Butuh yang Mana?</h3>
+          <p>Ceritakan saja masalahnya. Saya bantu petakan kebutuhan Anda dan sampaikan pilihan yang paling masuk akal, tanpa kewajiban lanjut.</p>
+          <span class="more"><a href={waLink('Halo, saya mau konsultasi gratis dengan Vandiza Tech.')} target="_blank" rel="noopener" style="color:var(--primary-light);font-weight:700;text-decoration:none">Konsultasi Gratis →</a></span>
+        </article>
+      </div>
+    </div>
+  </section>
+</Base>

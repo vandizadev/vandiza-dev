@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/ecosystem",
+      "destination": "/produk",
+      "permanent": true
+    },
+    {
+      "source": "/saas",
+      "destination": "/produk",
+      "permanent": true
+    }
+  ]
+}
