@@ -16,7 +16,11 @@ const s = services.find((x) => x.slug === 'saas')!;
           <li><Icon name="check" size={18} class="check" /> {p}</li>
         ))}
       </ul>
-      <a href="/kontak" class="btn-primary">Mulai Sekarang</a>
+      <div class="products">
+        <a href="https://velonix.id" target="_blank" rel="noopener" class="btn-product">Velonix, Billing RT/RW Net →</a>
+        <a href="https://netsight.xyz" target="_blank" rel="noopener" class="btn-product">Netsight, Monitoring Jaringan →</a>
+      </div>
+      <a href="/kontak" class="btn-primary">Konsultasi Gratis</a>
     </div>
   </section>
 </Base>
@@ -30,5 +34,8 @@ const s = services.find((x) => x.slug === 'saas')!;
   .points { list-style: none; }
   .points li { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.85rem; font-size: 1.05rem; }
   .points li :global(.check) { color: var(--primary-light); flex-shrink: 0; }
-  .btn-primary { display: inline-block; margin-top: 2rem; background: var(--primary-light); color: #04121a; padding: 0.8rem 1.75rem; border-radius: 10px; text-decoration: none; font-weight: 700; }
+  .products { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2rem; max-width: 420px; }
+  .btn-product { border: 1px solid rgba(5,165,186,0.4); color: var(--primary-light); padding: 0.8rem 1.25rem; border-radius: 10px; text-decoration: none; font-weight: 700; }
+  .btn-product:hover { background: rgba(5,165,186,0.08); }
+  .btn-primary { display: inline-block; margin-top: 1.5rem; background: var(--primary-light); color: #04121a; padding: 0.8rem 1.75rem; border-radius: 10px; text-decoration: none; font-weight: 700; }
 </style>
