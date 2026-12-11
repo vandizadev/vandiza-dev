@@ -9,20 +9,20 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: 'saas',
-    title: 'Connect — SaaS Infrastruktur',
+    title: 'Connect: SaaS Infrastruktur',
     desc: 'Platform otomatisasi billing, monitoring, dan isolir untuk operator RT/RW Net & ISP mikro. Kelola ratusan pelanggan dari satu dashboard.',
     icon: 'connect',
     points: [
-      'Velonix — Billing & manajemen pelanggan otomatis',
-      'Netsight — Monitoring jaringan & OLT real-time',
+      'Velonix: billing dan manajemen pelanggan otomatis',
+      'Netsight: monitoring jaringan dan OLT real time',
       'Sync otomatis ke Mikrotik & perangkat jaringan',
-      'SLA 99.9% — berjalan di cloud, akses dari mana saja',
+      'Berjalan di cloud, akses dari mana saja',
     ],
   },
   {
     slug: 'jasa-web',
-    title: 'Build — Web & App Custom',
-    desc: 'Jasa pembuatan website & digitalisasi UMKM. Dari landing page, toko online, sistem booking, hingga dashboard internal — dibuat custom, cepat, dan terintegrasi pembayaran.',
+    title: 'Build: Web dan App Custom',
+    desc: 'Jasa pembuatan website & digitalisasi UMKM. Dari landing page, toko online, sistem booking, hingga dashboard internal. Dibuat custom, cepat, dan terintegrasi pembayaran.',
     icon: 'build',
     points: [
       'Landing page & company profile profesional',
@@ -33,8 +33,8 @@ export const services: Service[] = [
   },
   {
     slug: 'keamanan',
-    title: 'Secure — Audit & Hardening',
-    desc: 'Layanan audit keamanan siber untuk infrastruktur jaringan & aplikasi. Ditangani oleh tenaga bersertifikat CRTA.',
+    title: 'Secure: Audit dan Hardening',
+    desc: 'Layanan audit keamanan siber dasar untuk infrastruktur jaringan dan aplikasi, ditangani langsung oleh founder.',
     icon: 'secure',
     points: [
       'Penetration test web & jaringan',
