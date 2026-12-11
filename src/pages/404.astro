@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Halaman Tidak Ditemukan" description="Halaman yang Anda cari tidak ditemukan di Vandiza Tech. Kembali ke beranda, baca blog, atau hubungi kami untuk konsultasi gratis.">
+  <section class="page">
+    <div class="container">
+      <p class="code">404</p>
+      <h1>Halaman Tidak Ditemukan</h1>
+      <p class="lead">Alamat yang Anda tuju tidak ada atau sudah berpindah. Silakan kembali ke beranda, baca artikel blog, atau konsultasi langsung lewat halaman kontak.</p>
+      <div class="cta">
+        <a href="/" class="btn-primary">Ke Beranda</a>
+        <a href="/blog" class="btn-secondary">Baca Blog</a>
+        <a href="/kontak" class="btn-secondary">Konsultasi Gratis</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page { padding: 6rem 0 5rem; text-align: center; }
+  .container { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+  .code { font-family: 'Syne', sans-serif; font-size: 4rem; font-weight: 800; color: var(--primary-light); margin-bottom: 0.5rem; }
+  h1 { font-size: 2.2rem; margin-bottom: 1rem; }
+  .lead { color: var(--muted); margin-bottom: 2rem; }
+  .cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary, .btn-secondary { padding: 0.8rem 1.75rem; border-radius: 10px; text-decoration: none; font-weight: 700; }
+  .btn-primary { background: var(--primary-light); color: #04121a; }
+  .btn-secondary { border: 1px solid rgba(255,255,255,0.2); color: var(--white); }
+</style>

@@ -1,6 +1,26 @@
 ---
 const { title, description = 'Solusi digital & jaringan untuk UMKM dan ISP mikro' } = Astro.props;
 import { site } from '../data/site.ts';
+const pageTitle = title.includes(site.name) ? title : title + ' | ' + site.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/images/og-image.jpg', Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  url: 'https://vandiza.com',
+  email: site.contact.email,
+  telephone: '+' + site.contact.wa,
+  description: site.description,
+  areaServed: ['Bekasi', 'Jabodetabek', 'Indonesia'],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Bekasi',
+    addressRegion: 'Jawa Barat',
+    addressCountry: 'ID',
+  },
+  sameAs: ['https://www.instagram.com/vandizatech'],
+};
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 ---
@@ -10,8 +30,21 @@ import Footer from '../components/Footer.astro';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title.includes(site.name) ? title : (title + ' | ' + site.name)}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="icon" type="image/png" sizes="256x256" href="/favicon-256.png" />
     <link rel="apple-touch-icon" href="/favicon-256.png" />

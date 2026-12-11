@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vandiza.com/sitemap.xml
+Sitemap: https://vandiza.com/sitemap-index.xml
