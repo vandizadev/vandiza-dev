@@ -12,9 +12,5 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.7",
     "astro": "^5.0.0"
-  },
-  "devDependencies": {
-    "puppeteer": "^25.9.0",
-    "puppeteer-core": "^25.9.0"
   }
 }
