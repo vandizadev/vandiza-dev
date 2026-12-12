@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { waLink } from '../../data/site.ts';
+const waNetsight = waLink('Halo Bagus, saya mau tanya Netsight untuk jaringan saya.');
+---
+
+<Base title="Netsight, Monitoring Jaringan dan ACS" description="Netsight adalah dashboard monitoring jaringan dan ACS untuk operator RT/RW Net dan ISP mikro. Pantau OLT, modem pelanggan, dan perangkat jaringan dari satu tempat, kelola modem pelanggan dari jauh.">
+  <section class="page-head">
+    <div class="container">
+      <span class="kicker">Produk Vandiza</span>
+      <h1>Netsight, Monitoring Jaringan dan ACS</h1>
+      <p class="lead">Untuk operator yang perangkatnya makin banyak dan mulai kewalahan mengecek satu per satu. OLT, modem pelanggan, dan perangkat jaringan dipantau dari satu dashboard.</p>
+      <div class="cta">
+        <a href="https://netsight.xyz" target="_blank" rel="noopener" class="btn btn-primary">Lihat Netsight</a>
+        <a href={waNetsight} target="_blank" rel="noopener" class="btn btn-secondary">Tanya Bagus Dulu</a>
+      </div>
+      <div class="proof-bar" style="justify-content:flex-start">
+        <span><Icon name="check" size={15} class="check" /> Monitoring OLT dan perangkat</span>
+        <span><Icon name="check" size={15} class="check" /> ACS modem pelanggan</span>
+        <span><Icon name="check" size={15} class="check" /> Konsultasi cara mulai gratis</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Masalah yang Diselesaikan</span>
+        <h2 class="section-title">Keluhan Masuk, Anda Tahu Harus Lihat ke Mana</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><h3>Satu Dashboard</h3><p>Status OLT, modem pelanggan, dan perangkat jaringan terlihat dari satu tempat, bukan berpindah pindah aplikasi dan alamat.</p></div>
+        <div class="card"><h3>Kelola Modem dari Jauh</h3><p>Lewat ACS, pengaturan modem pelanggan bisa diperiksa dan diubah dari jauh untuk modem yang mendukung, tanpa selalu datang ke rumah pelanggan.</p></div>
+        <div class="card"><h3>Lebih Cepat Menemukan Sumber Masalah</h3><p>Saat keluhan masuk, Anda bisa membedakan masalah di satu pelanggan, satu jalur, atau perangkat utama, sebelum teknisi berangkat.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Cara Mulai</span>
+        <h2 class="section-title">Disesuaikan dengan Kondisi Jaringan Anda</h2>
+        <p class="section-lead">Setiap jaringan beda perangkat dan beda skala, jadi cara mulai Netsight dibicarakan dulu supaya pas. Konsultasinya gratis dan dibalas langsung oleh Bagus pada jam kerja.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Ceritakan Perangkat Anda</h3>
+          <p>OLT yang dipakai, jumlah pelanggan, dan modem yang beredar. Dari situ terlihat bagian mana yang bisa dipantau lebih dulu.</p>
+        </div>
+        <div class="card">
+          <h3>Pasang Bertahap</h3>
+          <p>Mulai dari perangkat paling penting, lalu berkembang mengikuti jaringan. Tidak harus semuanya sekaligus.</p>
+          <span class="more"><a href={waNetsight} target="_blank" rel="noopener" style="color:var(--primary-light);font-weight:700;text-decoration:none">Ceritakan Kondisi Jaringan Anda →</a></span>
+        </div>
+      </div>
+      <p class="note">Produk lain ada di <a href="/produk">halaman Produk</a>. Butuh bantuan setting jaringan? Lihat <a href="/layanan#jaringan">Jasa Setup Jaringan</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cta{display:flex;gap:1rem;flex-wrap:wrap;margin:2rem 0 1.4rem}
+  .note{color:var(--muted);margin-top:1.8rem}
+  .note a{color:var(--primary-light);font-weight:700}
+</style>

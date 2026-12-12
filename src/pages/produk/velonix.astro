@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { waLink } from '../../data/site.ts';
+const waVelonix = waLink('Halo Bagus, saya mau tanya Velonix untuk jaringan saya.');
+---
+
+<Base title="Velonix, Billing RT/RW Net Otomatis" description="Velonix adalah aplikasi billing untuk operator RT/RW Net dan ISP mikro. Tagihan terbit otomatis, pembayaran lewat QRIS dan transfer, pelanggan menunggak terisolir otomatis lewat MikroTik. Mulai Rp100rb per bulan, trial gratis 7 hari.">
+  <section class="page-head">
+    <div class="container">
+      <span class="kicker">Produk Vandiza</span>
+      <h1>Velonix, Billing RT/RW Net Otomatis</h1>
+      <p class="lead">Untuk operator RT/RW Net dan ISP mikro yang capek menagih manual. Tagihan terbit sendiri, pembayaran masuk lewat QRIS dan transfer, yang menunggak terisolir otomatis. Anda berhenti mengejar pembayaran satu per satu.</p>
+      <div class="cta">
+        <a href="https://velonix.id" target="_blank" rel="noopener" class="btn btn-primary">Coba Gratis 7 Hari</a>
+        <a href={waVelonix} target="_blank" rel="noopener" class="btn btn-secondary">Tanya Bagus Dulu</a>
+      </div>
+      <div class="proof-bar" style="justify-content:flex-start">
+        <span><Icon name="check" size={15} class="check" /> Trial gratis 7 hari</span>
+        <span><Icon name="check" size={15} class="check" /> Mulai Rp100rb per bulan</span>
+        <span><Icon name="check" size={15} class="check" /> Dibantu migrasi data</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Masalah yang Diselesaikan</span>
+        <h2 class="section-title">Menagih Manual Itu Makan Waktu dan Perasaan</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><h3>Tagihan Terbit Sendiri</h3><p>Setiap pelanggan ditagih otomatis sesuai paket dan tanggal jatuh temponya. Tidak ada lagi rekap manual di buku atau spreadsheet.</p></div>
+        <div class="card"><h3>Bayar Tanpa Antri Chat</h3><p>Pelanggan membayar lewat QRIS, transfer bank, dan gerai retail. Pembayaran tercatat sendiri, Anda tidak perlu cek mutasi satu per satu.</p></div>
+        <div class="card"><h3>Isolir Otomatis</h3><p>Pelanggan yang menunggak melewati batas terisolir otomatis lewat MikroTik, dan terbuka lagi setelah membayar. Aturannya jelas untuk semua, tanpa drama.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Isi Velonix</span>
+        <h2 class="section-title">Dibangun dari Kebutuhan Lapangan Operator</h2>
+        <p class="section-lead">Founder Vandiza juga operator jaringan, jadi fitur Velonix lahir dari pekerjaan harian yang sama dengan yang Anda hadapi.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Operasional Harian</h3>
+          <ul class="points" style="margin-top:1rem">
+            <li><Icon name="check" size={15} class="check" /> Manajemen pelanggan dan paket internet</li>
+            <li><Icon name="check" size={15} class="check" /> Pengingat tagihan otomatis ke WhatsApp pelanggan</li>
+            <li><Icon name="check" size={15} class="check" /> Tiket gangguan yang diteruskan ke grup teknisi</li>
+            <li><Icon name="check" size={15} class="check" /> Catatan pengeluaran operasional dan gambaran laba</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Jaringan dan Data</h3>
+          <ul class="points" style="margin-top:1rem">
+            <li><Icon name="check" size={15} class="check" /> Sinkronisasi dengan MikroTik untuk isolir dan buka isolir</li>
+            <li><Icon name="check" size={15} class="check" /> Pemantauan OLT dan distribusi ODP</li>
+            <li><Icon name="check" size={15} class="check" /> Peta pelanggan dan topologi jaringan</li>
+            <li><Icon name="check" size={15} class="check" /> Kalkulator redaman untuk perencanaan jalur fiber</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Harga dan Cara Mulai</span>
+        <h2 class="section-title">Jelas di Depan, Coba Dulu Baru Bayar</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <p class="price">Rp100rb <small>per bulan, mulai dari</small></p>
+          <p style="margin-top:.8rem">Satu paket untuk operator yang sedang tumbuh. Trial gratis 7 hari di jaringan Anda sendiri, jadi Anda menilai dari pengalaman, bukan dari janji halaman ini.</p>
+        </div>
+        <div class="card">
+          <h3>Dibantu Pindah</h3>
+          <p>Data pelanggan dibantu dimigrasikan dan penyambungan MikroTik pertama didampingi. Anda tidak dibiarkan membaca panduan sendirian di awal.</p>
+          <span class="more"><a href={waVelonix} target="_blank" rel="noopener" style="color:var(--primary-light);font-weight:700;text-decoration:none">Ceritakan Kondisi Jaringan Anda →</a></span>
+        </div>
+      </div>
+      <p class="note">Butuh bantuan setting jaringan sekalian? Lihat <a href="/layanan#jaringan">Jasa Setup Jaringan</a>. Produk lain ada di <a href="/produk">halaman Produk</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Coba di Jaringan Anda Sendiri</h2>
+        <p>Trial gratis 7 hari. Kalau ragu, chat Bagus dulu dan ceritakan kondisi jaringan Anda, dibalas pada jam kerja.</p>
+        <a href="https://velonix.id" target="_blank" rel="noopener" class="btn btn-primary">Mulai Trial Gratis</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cta{display:flex;gap:1rem;flex-wrap:wrap;margin:2rem 0 1.4rem}
+  .note{color:var(--muted);margin-top:1.8rem}
+  .note a{color:var(--primary-light);font-weight:700}
+</style>
