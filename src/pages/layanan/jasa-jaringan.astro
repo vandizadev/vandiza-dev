@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { waLink } from '../../data/site.ts';
+const wa = waLink('Halo Bagus, saya mau konsultasi setting jaringan.');
+const harga = [
+  ['Setting dasar MikroTik remote', 'Rp300rb', 'Satu router, satu ISP, konfigurasi dasar sampai internet jalan rapi.'],
+  ['Hotspot dan voucher', 'Rp400rb', 'Halaman login, paket voucher, dan batas kecepatan per pengguna.'],
+  ['Setup RT/RW Net', 'Rp650rb', 'Jaringan operator dari router utama sampai siap melayani pelanggan.'],
+  ['Load balancing dan failover', 'Rp650rb', 'Dua ISP atau lebih digabung, jalur cadangan jalan otomatis saat satu putus.'],
+  ['Audit konfigurasi', 'Rp450rb', 'Konfigurasi yang ada diperiksa, temuan dan rekomendasi perbaikan tertulis.'],
+  ['Maintenance jaringan', 'Rp450rb per bulan', 'Pemantauan berkala, penyesuaian kecil, dan laporan kondisi.'],
+  ['Kunjungan onsite Jabodetabek', 'Rp300rb per kunjungan', 'Untuk pekerjaan yang memang harus datang, di luar biaya pekerjaan utamanya.'],
+];
+---
+
+<Base title="Jasa Setup Jaringan dan Setting MikroTik" description="Jasa setting MikroTik, hotspot voucher, load balancing, dan setup jaringan RT/RW Net. Harga mulai Rp300rb, remote seluruh Indonesia, onsite Jabodetabek, dokumentasi dan kata sandi diserahkan ke Anda.">
+  <section class="page-head">
+    <div class="container">
+      <span class="kicker">Infrastruktur dan Jaringan</span>
+      <h1>Jasa Setup Jaringan dan Setting MikroTik</h1>
+      <p class="lead">Untuk operator RT/RW Net, kantor, kafe, kos, dan sekolah. Kondisi nyata dianalisa dulu sebelum janji hasil, harga mulai dari tertulis di bawah, dan penawaran pastinya Anda terima sebelum pekerjaan dimulai.</p>
+      <div class="cta">
+        <a href={wa} target="_blank" rel="noopener" class="btn btn-wa">Konsultasi Gratis dengan Bagus</a>
+        <a href="#harga" class="btn btn-secondary">Lihat Harga</a>
+      </div>
+      <div class="proof-bar" style="justify-content:flex-start">
+        <span><Icon name="check" size={15} class="check" /> Remote seluruh Indonesia</span>
+        <span><Icon name="check" size={15} class="check" /> Onsite Jabodetabek</span>
+        <span><Icon name="check" size={15} class="check" /> Dokumentasi diserahkan</span>
+        <span><Icon name="check" size={15} class="check" /> Kata sandi milik Anda</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="harga" style="padding-top:1rem">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Harga Mulai Dari</span>
+        <h2 class="section-title">Terbuka di Depan, Pasti Sebelum Mulai</h2>
+        <p class="section-lead">Angka di bawah adalah titik mulai untuk lingkup yang tertulis. Harga akhir mengikuti kondisi jaringan Anda dan disampaikan tertulis sebelum pekerjaan dimulai, jadi tidak ada biaya kejutan.</p>
+      </div>
+      <div class="grid grid-2">
+        {harga.map(([nama, mulai, isi]) => (
+          <div class="card">
+            <h3>{nama}</h3>
+            <p class="price" style="margin:.6rem 0">Mulai {mulai}</p>
+            <p>{isi}</p>
+          </div>
+        ))}
+        <div class="card">
+          <h3>Paket RT/RW Net Lengkap dengan Billing</h3>
+          <p class="price" style="margin:.6rem 0">Rp1,25jt sampai Rp2jt</p>
+          <p>Setup jaringan operator sekalian penyiapan <a href="/produk/velonix" style="color:var(--primary-light);font-weight:700">Velonix</a> untuk billing pelanggan, termasuk pendampingan penyambungan pertama. Pemantauan perangkat bisa dilanjutkan dengan <a href="/produk/netsight" style="color:var(--primary-light);font-weight:700">Netsight</a>.</p>
+        </div>
+      </div>
+      <p class="note">Faktor yang membuat harga naik: jumlah router dan titik akses, jumlah ISP, jumlah pelanggan, kondisi konfigurasi lama, kebutuhan VPN antar lokasi, dan pekerjaan onsite yang jauh. Semua dibicarakan di awal.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Batas Pekerjaan</span>
+        <h2 class="section-title">Yang Termasuk dan yang Tidak</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Termasuk</h3>
+          <ul class="points" style="margin-top:1rem">
+            <li><Icon name="check" size={15} class="check" /> Analisa kondisi sebelum pengerjaan</li>
+            <li><Icon name="check" size={15} class="check" /> Konfigurasi sesuai lingkup yang disepakati</li>
+            <li><Icon name="check" size={15} class="check" /> Dokumentasi konfigurasi dan kata sandi diserahkan ke Anda</li>
+            <li><Icon name="check" size={15} class="check" /> Akses jarak jauh ditutup setelah pekerjaan selesai</li>
+            <li><Icon name="check" size={15} class="check" /> Perbaikan atas pekerjaan sendiri tanpa biaya selama masa garansi yang disepakati</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Tidak Termasuk</h3>
+          <ul class="points" style="margin-top:1rem">
+            <li><Icon name="check" size={15} class="check" /> Perangkat keras, kabel, dan material lapangan</li>
+            <li><Icon name="check" size={15} class="check" /> Biaya langganan internet dan lisensi pihak ketiga</li>
+            <li><Icon name="check" size={15} class="check" /> Perbaikan kerusakan fisik perangkat</li>
+            <li><Icon name="check" size={15} class="check" /> Pekerjaan di luar lingkup awal, dibicarakan dan ditawarkan terpisah</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Sering Ditanyakan</span>
+        <h2 class="section-title">Sebelum Anda Menghubungi</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Apakah setting bisa remote?</summary><p>Bisa, untuk sebagian besar pekerjaan, selama router bisa dijangkau dari jauh. Kalau belum bisa, dibantu cara menjangkaunya atau dijadwalkan onsite untuk Jabodetabek.</p></details>
+        <details><summary>Siapa yang memegang kata sandi router setelah selesai?</summary><p>Anda. Kata sandi dan dokumentasi diserahkan, akses jarak jauh kami ditutup. Akses Anda tidak ditahan sebagai jaminan pembayaran.</p></details>
+        <details><summary>Bagaimana kalau hasil setting bermasalah?</summary><p>Perbaikan atas pekerjaan sendiri tidak dikenai biaya selama masa garansi yang disepakati di awal. Masalah dari perangkat atau penyedia internet dibantu dianalisa, penanganannya dibicarakan terpisah.</p></details>
+        <details><summary>Apa yang perlu saya siapkan?</summary><p>Ceritakan perangkat yang dipakai, jumlah pelanggan atau pengguna, dan masalahnya. Dari situ Bagus balas dengan perkiraan langkah, durasi, dan biaya sebelum Anda memutuskan.</p></details>
+      </div>
+      <div class="cta-box" style="margin-top:3rem">
+        <h2>Ceritakan Kondisi Jaringan Anda</h2>
+        <p>Konsultasi awal gratis, dibalas langsung oleh Bagus pada jam kerja.</p>
+        <a href={wa} target="_blank" rel="noopener" class="btn btn-wa">Konsultasi Gratis dengan Bagus</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cta{display:flex;gap:1rem;flex-wrap:wrap;margin:2rem 0 1.4rem}
+  .note{color:var(--muted);margin-top:1.8rem;max-width:820px}
+</style>

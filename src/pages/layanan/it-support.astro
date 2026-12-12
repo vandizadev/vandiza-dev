@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { waLink } from '../../data/site.ts';
+const wa = waLink('Halo Bagus, saya mau konsultasi IT support untuk usaha saya.');
+---
+
+<Base title="IT Support untuk Usaha Kecil" description="IT support untuk usaha kecil yang tidak punya staf IT sendiri. Remote per insiden mulai Rp200rb, kunjungan onsite Jabodetabek mulai Rp450rb, paket bulanan mulai Rp1,25jt dengan batas yang jelas.">
+  <section class="page-head">
+    <div class="container">
+      <span class="kicker">Infrastruktur dan Jaringan</span>
+      <h1>IT Support untuk Usaha Kecil</h1>
+      <p class="lead">Untuk usaha yang tidak punya staf IT sendiri tetapi tetap butuh perangkat, jaringan, dan akun kerja yang beres. Satu orang yang bisa dihubungi, dengan batas layanan yang jelas di depan.</p>
+      <div class="cta">
+        <a href={wa} target="_blank" rel="noopener" class="btn btn-wa">Konsultasi Gratis dengan Bagus</a>
+        <a href="#harga" class="btn btn-secondary">Lihat Harga</a>
+      </div>
+      <div class="proof-bar" style="justify-content:flex-start">
+        <span><Icon name="check" size={15} class="check" /> Remote seluruh Indonesia</span>
+        <span><Icon name="check" size={15} class="check" /> Onsite Jabodetabek</span>
+        <span><Icon name="check" size={15} class="check" /> Batas layanan tertulis</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="harga" style="padding-top:1rem">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Harga Mulai Dari</span>
+        <h2 class="section-title">Bayar Sesuai Cara Anda Memakai</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Remote per Insiden</h3>
+          <p class="price" style="margin:.6rem 0">Mulai Rp200rb</p>
+          <p>Untuk masalah yang bisa ditangani dari jauh, seperti akun, email, aplikasi, dan pengaturan perangkat.</p>
+        </div>
+        <div class="card">
+          <h3>Kunjungan Onsite</h3>
+          <p class="price" style="margin:.6rem 0">Mulai Rp450rb</p>
+          <p>Untuk Jabodetabek, bila masalahnya memang harus dilihat langsung di tempat.</p>
+        </div>
+        <div class="card">
+          <h3>Paket Bulanan Usaha Kecil</h3>
+          <p class="price" style="margin:.6rem 0">Mulai Rp1,25jt per bulan</p>
+          <p>Pendampingan rutin dengan batas jumlah perangkat dan kuota kunjungan yang tegas, disepakati di awal.</p>
+        </div>
+      </div>
+      <p class="note">Faktor yang membuat harga naik: jumlah perangkat dan pengguna, jumlah lokasi, kondisi jaringan kantor, dan kebutuhan kunjungan di luar kuota. Suku cadang, perangkat baru, dan lisensi tidak termasuk dan selalu dibicarakan sebelum dibeli.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Batas Layanan</span>
+        <h2 class="section-title">Jelas di Depan, Enak di Belakang</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Termasuk</h3>
+          <ul class="points" style="margin-top:1rem">
+            <li><Icon name="check" size={15} class="check" /> Perawatan perangkat dan jaringan kantor skala kecil</li>
+            <li><Icon name="check" size={15} class="check" /> Bantuan email dan akun kerja</li>
+            <li><Icon name="check" size={15} class="check" /> Penyiapan cadangan data dasar</li>
+            <li><Icon name="check" size={15} class="check" /> Catatan pekerjaan yang bisa Anda periksa</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Tidak Termasuk</h3>
+          <ul class="points" style="margin-top:1rem">
+            <li><Icon name="check" size={15} class="check" /> Dukungan 24 jam penuh dan respons hitungan menit</li>
+            <li><Icon name="check" size={15} class="check" /> Suku cadang, perangkat, dan lisensi pihak ketiga</li>
+            <li><Icon name="check" size={15} class="check" /> Perbaikan kerusakan fisik yang butuh bengkel khusus</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cta-box" style="margin-top:3rem">
+        <h2>Ceritakan Kebutuhan IT Usaha Anda</h2>
+        <p>Konsultasi awal gratis, dibalas langsung oleh Bagus pada jam kerja.</p>
+        <a href={wa} target="_blank" rel="noopener" class="btn btn-wa">Konsultasi Gratis dengan Bagus</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cta{display:flex;gap:1rem;flex-wrap:wrap;margin:2rem 0 1.4rem}
+  .note{color:var(--muted);margin-top:1.8rem;max-width:820px}
+</style>
